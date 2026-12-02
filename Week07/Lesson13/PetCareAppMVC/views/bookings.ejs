@@ -61,14 +61,8 @@
                 </td>
                 <td>
                   <% if (String(bookings[i].booking_status).toLowerCase() === 'pending') { %>
-                    <form action="/payments/mock/<%= bookings[i].booking_id %>" method="POST" class="d-flex flex-wrap gap-2">
-                      <select name="testStatus" class="form-select form-select-sm" aria-label="Simulated payment result">
-                        <option value="RANDOM">Random outcome</option>
-                        <option value="APPROVED">Approved</option>
-                        <option value="PENDING">Pending</option>
-                        <option value="DECLINED">Declined</option>
-                      </select>
-                      <button type="submit" class="btn btn-sm btn-primary text-nowrap">Process mock payment</button>
+                    <form action="/payments/checkout/<%= bookings[i].booking_id %>" method="POST">
+                      <button type="submit" class="btn btn-sm btn-primary text-nowrap">Pay with Stripe</button>
                     </form>
                   <% } else { %>
                     <span class="text-secondary">Processed</span>
@@ -79,7 +73,7 @@
           </tbody>
         </table>
       </div>
-      <p class="text-secondary">Payments are pending. No payment has been processed by this app.</p>
+      <p class="text-secondary">Payments are securely handled by Stripe Checkout. Card details are not stored by this app.</p>
     <% } %>
   </main>
 

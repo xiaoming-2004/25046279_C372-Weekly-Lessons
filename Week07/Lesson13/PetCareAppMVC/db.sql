@@ -77,7 +77,7 @@ CREATE TABLE payments (
   payment_status VARCHAR(20) NOT NULL DEFAULT 'pending',
   payment_reference VARCHAR(100) NULL,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  UNIQUE KEY uq_payments_booking_id (booking_id),
+  INDEX idx_payments_booking_id (booking_id),
   CONSTRAINT fk_payments_booking
     FOREIGN KEY (booking_id) REFERENCES service_bookings(id)
     ON DELETE CASCADE

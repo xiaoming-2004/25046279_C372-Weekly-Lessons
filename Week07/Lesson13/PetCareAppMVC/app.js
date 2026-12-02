@@ -1,3 +1,5 @@
+require('dotenv').config();
+
 // Pet Care Journal System
 const express = require('express');
 const session = require('express-session');
@@ -7,6 +9,8 @@ const PORT = process.env.PORT || 3001;
 
 // View Engine and Middleware
 app.set('view engine', 'ejs');
+app.use(require('./routes/paymentWebhookRoutes'));
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static('public'));
